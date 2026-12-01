@@ -1,0 +1,27 @@
+
+# Virtual environments
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset - never upload private PADS data
+data/*
+!data/README.md
+!data/.gitkeep
+
+# Generated results
+reports/figures/
+reports/results/
+
+# Environment variables and secrets
+.env
+
+# Windows
+Thumbs.db
