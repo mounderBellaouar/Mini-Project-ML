@@ -1,0 +1,4 @@
+Model,Best CV Balanced Accuracy,Best Parameters
+Logistic Regression,0.8630225330225331,{'classifier__C': 0.01}
+Random Forest,0.8203885003885004,"{'classifier__max_depth': None, 'classifier__max_features': 'sqrt', 'classifier__min_samples_leaf': 2, 'classifier__min_samples_split': 5, 'classifier__n_estimators': 200}"
+SVM,0.8141608391608391,"{'classifier__C': 1, 'classifier__gamma': 'scale'}"
