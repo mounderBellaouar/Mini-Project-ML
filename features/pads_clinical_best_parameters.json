@@ -1,0 +1,25 @@
+{
+    "SVM": {
+        "balanced_accuracy": 0.8763014763014763,
+        "parameters": {
+            "classifier__C": 0.1,
+            "classifier__gamma": 0.1
+        }
+    },
+    "Logistic Regression": {
+        "balanced_accuracy": 0.8715889665889666,
+        "parameters": {
+            "classifier__C": 1
+        }
+    },
+    "Random Forest": {
+        "balanced_accuracy": 0.8813364413364413,
+        "parameters": {
+            "classifier__max_depth": 10,
+            "classifier__max_features": "sqrt",
+            "classifier__min_samples_leaf": 1,
+            "classifier__min_samples_split": 2,
+            "classifier__n_estimators": 200
+        }
+    }
+}

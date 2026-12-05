@@ -1,0 +1,4 @@
+Model,TN,FP,FN,TP
+SVM,14,2,9,46
+Logistic Regression,14,2,9,46
+Random Forest,11,5,6,49
