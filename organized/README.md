@@ -49,6 +49,8 @@ The raw dataset stays in the repo root: `movement/` (time series), `patients/` a
 | | clinical_feature_selection | Chooses clinical features |
 | | clinical_clustering_experiments | Unsupervised: DBSCAN, Agglomerative, co-association matrix |
 | timeseries | timeseries_preprocessing_and_features | Raw signals → cut 0.5 s, resample 100 Hz, 9.6 s segments, magnitude, band-pass 0.5–20 Hz → 17 features per signal, PD vs HC Mann-Whitney ranking, wide table + asymmetry |
+| timeseries | spectrum_pca_experiment | PCA on raw signals vs band-pass vs log spectrum; builds `pads_spectrum_pca.csv` |
+| combined | **cv_threshold_evaluation** | **Reference evaluation**: same 5 folds (`data/folds.csv`) for every input, PD vs HC and PD vs DD, threshold tuned on training folds only |
 | combined | clinical_binary_classification | PD vs HC with clinical, movement and combined inputs (80/20 split + GridSearchCV) |
 | | clinical_movement_combined_comparison | Compares the 3 result tables |
 | | semi_supervised_classification | Label Propagation (kNN / RBF) on clinical + movement, labeled-ratio and seed-stability tests |
@@ -56,6 +58,19 @@ The raw dataset stays in the repo root: `movement/` (time series), `patients/` a
 
 `results/` folders hold the CSV/JSON/PNG outputs of these notebooks.
 Files `pads_logistic_regression_* / pads_random_forest_* / pads_svm_grid_search_details.csv` (no prefix) belong to the clinical experiment.
+
+## Main results (5-fold CV, balanced accuracy, best model per input, tuned threshold)
+
+| Input | PD vs HC | PD vs DD |
+|---|---|---|
+| clinical + spectrum PCA | **0.915 ± 0.042** (RF) | **0.743 ± 0.037** (SVM) |
+| clinical + movement | 0.895 ± 0.070 (RF) | 0.680 ± 0.075 (LogReg) |
+| clinical | 0.882 ± 0.030 (SVM) | 0.705 ± 0.034 (RF) |
+| movement (hand-crafted) | 0.835 ± 0.066 (RF) | 0.659 ± 0.049 (RF) |
+| spectrum PCA | 0.791 ± 0.076 (RF) | 0.667 ± 0.036 (RF) |
+| PADS paper (smartwatch / questionnaire / combined) | 0.790 / 0.898 / 0.912 | 0.692 / 0.678 / 0.724 |
+
+Full table: `work/combined/results/cv_results_summary.csv`. Use `data/folds.csv` in every new experiment.
 
 ## Note
 

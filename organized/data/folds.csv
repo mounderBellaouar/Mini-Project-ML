@@ -1,0 +1,470 @@
+id,condition,group,fold
+001,Healthy,HC,1
+002,Other Movement Disorders,DD,1
+003,Healthy,HC,0
+004,Parkinson's,PD,4
+005,Parkinson's,PD,1
+006,Parkinson's,PD,4
+007,Other Movement Disorders,DD,1
+008,Parkinson's,PD,0
+009,Parkinson's,PD,3
+010,Parkinson's,PD,0
+011,Other Movement Disorders,DD,0
+012,Parkinson's,PD,4
+013,Parkinson's,PD,1
+014,Parkinson's,PD,4
+015,Atypical Parkinsonism,DD,1
+016,Other Movement Disorders,DD,0
+017,Multiple Sclerosis,DD,2
+018,Atypical Parkinsonism,DD,4
+019,Parkinson's,PD,3
+020,Parkinson's,PD,0
+021,Healthy,HC,1
+022,Parkinson's,PD,4
+023,Other Movement Disorders,DD,0
+024,Other Movement Disorders,DD,2
+025,Parkinson's,PD,2
+026,Parkinson's,PD,1
+027,Healthy,HC,1
+028,Parkinson's,PD,1
+029,Parkinson's,PD,1
+030,Parkinson's,PD,0
+031,Parkinson's,PD,0
+032,Atypical Parkinsonism,DD,4
+033,Parkinson's,PD,2
+034,Healthy,HC,1
+035,Other Movement Disorders,DD,4
+036,Multiple Sclerosis,DD,0
+037,Other Movement Disorders,DD,2
+038,Parkinson's,PD,1
+039,Parkinson's,PD,4
+040,Parkinson's,PD,0
+041,Parkinson's,PD,0
+042,Other Movement Disorders,DD,3
+043,Other Movement Disorders,DD,2
+044,Multiple Sclerosis,DD,4
+045,Healthy,HC,1
+046,Healthy,HC,0
+047,Parkinson's,PD,1
+048,Parkinson's,PD,4
+049,Parkinson's,PD,2
+050,Other Movement Disorders,DD,4
+051,Parkinson's,PD,1
+052,Healthy,HC,4
+053,Parkinson's,PD,4
+054,Healthy,HC,0
+055,Parkinson's,PD,4
+056,Parkinson's,PD,3
+057,Parkinson's,PD,1
+058,Other Movement Disorders,DD,1
+059,Parkinson's,PD,3
+060,Parkinson's,PD,1
+061,Parkinson's,PD,2
+062,Healthy,HC,0
+063,Parkinson's,PD,0
+064,Atypical Parkinsonism,DD,1
+065,Parkinson's,PD,1
+066,Essential Tremor,DD,4
+067,Parkinson's,PD,3
+068,Parkinson's,PD,2
+069,Parkinson's,PD,0
+070,Essential Tremor,DD,2
+071,Parkinson's,PD,1
+072,Essential Tremor,DD,1
+073,Parkinson's,PD,0
+074,Parkinson's,PD,3
+075,Other Movement Disorders,DD,3
+076,Parkinson's,PD,4
+077,Other Movement Disorders,DD,0
+078,Healthy,HC,3
+079,Essential Tremor,DD,4
+080,Healthy,HC,2
+081,Healthy,HC,4
+082,Parkinson's,PD,4
+083,Parkinson's,PD,4
+084,Healthy,HC,2
+085,Parkinson's,PD,2
+086,Parkinson's,PD,1
+087,Parkinson's,PD,1
+088,Essential Tremor,DD,2
+089,Parkinson's,PD,2
+090,Parkinson's,PD,1
+091,Essential Tremor,DD,0
+092,Parkinson's,PD,4
+093,Parkinson's,PD,3
+094,Parkinson's,PD,1
+095,Parkinson's,PD,0
+096,Parkinson's,PD,3
+097,Healthy,HC,4
+098,Multiple Sclerosis,DD,1
+099,Parkinson's,PD,2
+100,Essential Tremor,DD,4
+101,Healthy,HC,2
+102,Parkinson's,PD,0
+103,Other Movement Disorders,DD,1
+104,Essential Tremor,DD,1
+105,Parkinson's,PD,1
+106,Atypical Parkinsonism,DD,2
+107,Parkinson's,PD,0
+108,Healthy,HC,4
+109,Parkinson's,PD,2
+110,Atypical Parkinsonism,DD,3
+111,Other Movement Disorders,DD,4
+112,Essential Tremor,DD,0
+113,Parkinson's,PD,3
+114,Atypical Parkinsonism,DD,1
+115,Parkinson's,PD,2
+116,Parkinson's,PD,1
+117,Other Movement Disorders,DD,1
+118,Atypical Parkinsonism,DD,0
+119,Parkinson's,PD,4
+120,Parkinson's,PD,0
+121,Healthy,HC,3
+122,Parkinson's,PD,0
+123,Other Movement Disorders,DD,1
+124,Essential Tremor,DD,3
+125,Parkinson's,PD,1
+126,Essential Tremor,DD,2
+127,Parkinson's,PD,2
+128,Parkinson's,PD,3
+129,Parkinson's,PD,2
+130,Other Movement Disorders,DD,4
+131,Parkinson's,PD,1
+132,Healthy,HC,3
+133,Parkinson's,PD,1
+134,Healthy,HC,2
+135,Parkinson's,PD,0
+136,Parkinson's,PD,0
+137,Other Movement Disorders,DD,3
+138,Other Movement Disorders,DD,2
+139,Parkinson's,PD,3
+140,Other Movement Disorders,DD,4
+141,Healthy,HC,0
+142,Multiple Sclerosis,DD,2
+143,Essential Tremor,DD,3
+144,Parkinson's,PD,4
+145,Parkinson's,PD,0
+146,Parkinson's,PD,1
+147,Parkinson's,PD,2
+148,Healthy,HC,4
+149,Parkinson's,PD,3
+150,Parkinson's,PD,1
+151,Parkinson's,PD,3
+152,Healthy,HC,0
+153,Healthy,HC,2
+154,Parkinson's,PD,3
+155,Parkinson's,PD,0
+156,Parkinson's,PD,0
+157,Parkinson's,PD,3
+158,Atypical Parkinsonism,DD,2
+159,Parkinson's,PD,4
+160,Healthy,HC,2
+161,Other Movement Disorders,DD,2
+162,Parkinson's,PD,2
+163,Parkinson's,PD,0
+164,Other Movement Disorders,DD,1
+165,Healthy,HC,3
+166,Parkinson's,PD,4
+167,Healthy,HC,2
+168,Atypical Parkinsonism,DD,4
+169,Parkinson's,PD,0
+170,Parkinson's,PD,0
+171,Essential Tremor,DD,1
+172,Parkinson's,PD,0
+173,Parkinson's,PD,2
+174,Parkinson's,PD,1
+175,Parkinson's,PD,3
+176,Other Movement Disorders,DD,4
+177,Healthy,HC,3
+178,Other Movement Disorders,DD,2
+179,Parkinson's,PD,1
+180,Parkinson's,PD,1
+181,Parkinson's,PD,4
+182,Parkinson's,PD,3
+183,Other Movement Disorders,DD,0
+184,Healthy,HC,1
+185,Parkinson's,PD,2
+186,Parkinson's,PD,3
+187,Parkinson's,PD,3
+188,Essential Tremor,DD,1
+189,Parkinson's,PD,1
+190,Parkinson's,PD,4
+191,Other Movement Disorders,DD,3
+192,Parkinson's,PD,2
+193,Healthy,HC,2
+194,Parkinson's,PD,4
+195,Multiple Sclerosis,DD,4
+196,Other Movement Disorders,DD,3
+197,Parkinson's,PD,4
+198,Parkinson's,PD,1
+199,Healthy,HC,3
+200,Essential Tremor,DD,3
+201,Parkinson's,PD,4
+202,Parkinson's,PD,0
+203,Healthy,HC,4
+204,Healthy,HC,0
+205,Healthy,HC,3
+206,Parkinson's,PD,2
+207,Other Movement Disorders,DD,2
+208,Parkinson's,PD,0
+209,Other Movement Disorders,DD,1
+210,Parkinson's,PD,4
+211,Parkinson's,PD,4
+212,Healthy,HC,3
+213,Other Movement Disorders,DD,1
+214,Healthy,HC,1
+215,Parkinson's,PD,1
+216,Parkinson's,PD,2
+217,Parkinson's,PD,2
+218,Parkinson's,PD,0
+219,Parkinson's,PD,1
+220,Parkinson's,PD,2
+221,Parkinson's,PD,0
+222,Essential Tremor,DD,3
+223,Parkinson's,PD,2
+224,Other Movement Disorders,DD,3
+225,Multiple Sclerosis,DD,3
+226,Parkinson's,PD,0
+227,Healthy,HC,4
+228,Parkinson's,PD,3
+229,Healthy,HC,1
+230,Healthy,HC,2
+231,Healthy,HC,0
+232,Healthy,HC,4
+233,Parkinson's,PD,0
+234,Parkinson's,PD,0
+235,Parkinson's,PD,0
+236,Parkinson's,PD,3
+237,Parkinson's,PD,4
+238,Atypical Parkinsonism,DD,2
+239,Parkinson's,PD,3
+240,Parkinson's,PD,1
+241,Other Movement Disorders,DD,0
+242,Parkinson's,PD,3
+243,Parkinson's,PD,4
+244,Parkinson's,PD,2
+245,Parkinson's,PD,4
+246,Parkinson's,PD,1
+247,Healthy,HC,0
+248,Parkinson's,PD,4
+249,Parkinson's,PD,2
+250,Healthy,HC,1
+251,Healthy,HC,2
+252,Parkinson's,PD,1
+253,Healthy,HC,0
+254,Healthy,HC,4
+255,Parkinson's,PD,3
+256,Parkinson's,PD,2
+257,Parkinson's,PD,4
+258,Parkinson's,PD,3
+259,Parkinson's,PD,2
+260,Parkinson's,PD,4
+261,Parkinson's,PD,0
+262,Parkinson's,PD,0
+263,Parkinson's,PD,2
+264,Parkinson's,PD,0
+265,Parkinson's,PD,3
+266,Parkinson's,PD,4
+267,Parkinson's,PD,3
+268,Parkinson's,PD,1
+269,Parkinson's,PD,2
+270,Parkinson's,PD,3
+271,Parkinson's,PD,3
+272,Healthy,HC,0
+273,Other Movement Disorders,DD,3
+274,Parkinson's,PD,0
+275,Essential Tremor,DD,3
+276,Other Movement Disorders,DD,4
+277,Parkinson's,PD,1
+278,Essential Tremor,DD,2
+279,Parkinson's,PD,0
+280,Atypical Parkinsonism,DD,0
+281,Parkinson's,PD,2
+282,Parkinson's,PD,2
+283,Healthy,HC,2
+284,Healthy,HC,4
+285,Healthy,HC,3
+286,Parkinson's,PD,0
+287,Other Movement Disorders,DD,4
+288,Other Movement Disorders,DD,2
+289,Parkinson's,PD,3
+290,Parkinson's,PD,1
+291,Atypical Parkinsonism,DD,0
+292,Parkinson's,PD,1
+293,Parkinson's,PD,4
+294,Healthy,HC,2
+295,Healthy,HC,4
+296,Parkinson's,PD,4
+297,Other Movement Disorders,DD,0
+298,Other Movement Disorders,DD,2
+299,Parkinson's,PD,3
+300,Parkinson's,PD,2
+301,Multiple Sclerosis,DD,0
+302,Essential Tremor,DD,0
+303,Parkinson's,PD,3
+304,Atypical Parkinsonism,DD,3
+305,Parkinson's,PD,4
+306,Parkinson's,PD,3
+307,Parkinson's,PD,3
+308,Healthy,HC,0
+309,Parkinson's,PD,1
+310,Other Movement Disorders,DD,3
+311,Healthy,HC,1
+312,Parkinson's,PD,3
+313,Parkinson's,PD,2
+314,Other Movement Disorders,DD,2
+315,Other Movement Disorders,DD,3
+316,Parkinson's,PD,2
+317,Other Movement Disorders,DD,1
+318,Other Movement Disorders,DD,0
+319,Healthy,HC,2
+320,Healthy,HC,1
+321,Other Movement Disorders,DD,4
+322,Parkinson's,PD,4
+323,Parkinson's,PD,1
+324,Parkinson's,PD,1
+325,Parkinson's,PD,2
+326,Other Movement Disorders,DD,0
+327,Parkinson's,PD,1
+328,Parkinson's,PD,2
+329,Healthy,HC,3
+330,Essential Tremor,DD,0
+331,Parkinson's,PD,2
+332,Parkinson's,PD,1
+333,Parkinson's,PD,4
+334,Other Movement Disorders,DD,3
+335,Healthy,HC,1
+336,Parkinson's,PD,1
+337,Healthy,HC,2
+338,Parkinson's,PD,0
+339,Parkinson's,PD,0
+340,Essential Tremor,DD,1
+341,Parkinson's,PD,2
+342,Parkinson's,PD,2
+343,Parkinson's,PD,3
+344,Parkinson's,PD,3
+345,Parkinson's,PD,1
+346,Parkinson's,PD,3
+347,Parkinson's,PD,4
+348,Parkinson's,PD,4
+349,Parkinson's,PD,0
+350,Essential Tremor,DD,4
+351,Parkinson's,PD,3
+352,Parkinson's,PD,2
+353,Parkinson's,PD,2
+354,Parkinson's,PD,4
+355,Parkinson's,PD,1
+356,Parkinson's,PD,0
+357,Parkinson's,PD,4
+358,Parkinson's,PD,0
+359,Other Movement Disorders,DD,4
+360,Parkinson's,PD,3
+361,Parkinson's,PD,4
+362,Parkinson's,PD,1
+363,Parkinson's,PD,3
+364,Parkinson's,PD,3
+365,Parkinson's,PD,1
+366,Parkinson's,PD,4
+367,Other Movement Disorders,DD,1
+368,Parkinson's,PD,2
+369,Parkinson's,PD,2
+370,Healthy,HC,4
+371,Healthy,HC,3
+372,Parkinson's,PD,0
+373,Other Movement Disorders,DD,0
+374,Parkinson's,PD,0
+375,Parkinson's,PD,0
+376,Parkinson's,PD,3
+377,Parkinson's,PD,4
+378,Parkinson's,PD,2
+379,Healthy,HC,0
+380,Parkinson's,PD,3
+381,Parkinson's,PD,3
+382,Essential Tremor,DD,0
+383,Parkinson's,PD,1
+384,Parkinson's,PD,4
+385,Parkinson's,PD,2
+386,Essential Tremor,DD,3
+387,Parkinson's,PD,1
+388,Parkinson's,PD,3
+389,Healthy,HC,2
+390,Parkinson's,PD,2
+391,Healthy,HC,4
+392,Parkinson's,PD,3
+393,Parkinson's,PD,0
+394,Parkinson's,PD,4
+395,Parkinson's,PD,2
+396,Essential Tremor,DD,2
+397,Atypical Parkinsonism,DD,3
+398,Parkinson's,PD,4
+399,Other Movement Disorders,DD,0
+400,Parkinson's,PD,2
+401,Parkinson's,PD,2
+402,Healthy,HC,3
+403,Parkinson's,PD,3
+404,Other Movement Disorders,DD,2
+405,Parkinson's,PD,3
+406,Parkinson's,PD,1
+407,Healthy,HC,3
+408,Healthy,HC,4
+409,Parkinson's,PD,0
+410,Parkinson's,PD,4
+411,Parkinson's,PD,3
+412,Parkinson's,PD,2
+413,Parkinson's,PD,4
+414,Other Movement Disorders,DD,0
+415,Parkinson's,PD,4
+416,Healthy,HC,2
+417,Parkinson's,PD,0
+418,Parkinson's,PD,2
+419,Healthy,HC,1
+420,Healthy,HC,0
+421,Multiple Sclerosis,DD,0
+422,Parkinson's,PD,2
+423,Essential Tremor,DD,1
+424,Parkinson's,PD,4
+425,Parkinson's,PD,3
+426,Parkinson's,PD,4
+427,Healthy,HC,3
+428,Parkinson's,PD,3
+429,Essential Tremor,DD,4
+430,Parkinson's,PD,1
+431,Parkinson's,PD,4
+432,Multiple Sclerosis,DD,1
+433,Parkinson's,PD,4
+434,Other Movement Disorders,DD,4
+435,Parkinson's,PD,2
+436,Healthy,HC,1
+437,Parkinson's,PD,0
+438,Multiple Sclerosis,DD,3
+439,Other Movement Disorders,DD,1
+440,Parkinson's,PD,1
+441,Parkinson's,PD,0
+442,Parkinson's,PD,2
+443,Parkinson's,PD,1
+444,Healthy,HC,0
+445,Essential Tremor,DD,2
+446,Parkinson's,PD,0
+447,Parkinson's,PD,3
+448,Parkinson's,PD,1
+449,Healthy,HC,1
+450,Other Movement Disorders,DD,2
+451,Other Movement Disorders,DD,3
+452,Parkinson's,PD,1
+453,Other Movement Disorders,DD,3
+454,Parkinson's,PD,4
+455,Healthy,HC,1
+456,Parkinson's,PD,3
+457,Healthy,HC,3
+458,Parkinson's,PD,2
+459,Healthy,HC,4
+460,Parkinson's,PD,0
+461,Parkinson's,PD,0
+462,Other Movement Disorders,DD,4
+463,Healthy,HC,0
+464,Parkinson's,PD,0
+465,Parkinson's,PD,3
+466,Healthy,HC,3
+467,Parkinson's,PD,2
+468,Parkinson's,PD,4
+469,Parkinson's,PD,4

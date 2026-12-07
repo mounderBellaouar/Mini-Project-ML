@@ -53,3 +53,8 @@ data/timeseries/pads_asymmetry.csv,(local) data_processed/pads_asymmetry.csv
 data/questionnaire/pads_patients_questionnaire.csv,(local) data_processed/pads_patients_questionnaire.csv
 data/questionnaire/pads_question_dictionary.csv,(local) pads_question_dictionary.csv
 work/timeseries/results/pads_preprocessing_log.csv,(local) pads_preprocessing_log.csv
+work/timeseries/notebooks/spectrum_pca_experiment.ipynb,(local) work_psa.ipynb
+work/combined/notebooks/cv_threshold_evaluation.ipynb,(new) 5-fold CV + threshold tuning
+data/folds.csv,(new) shared 5-fold assignment
+work/combined/results/cv_results_per_fold.csv,(new)
+work/combined/results/cv_results_summary.csv,(new)
