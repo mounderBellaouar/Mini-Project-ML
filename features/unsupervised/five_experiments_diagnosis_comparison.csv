@@ -1,0 +1,11 @@
+Experiment,Cluster,Healthy,Parkinson's
+Clinical Only,0,77,134
+Clinical Only,1,2,142
+Movement Only,0,79,265
+Movement Only,1,0,11
+PCA Only,0,35,150
+PCA Only,1,44,126
+Clinical + Movement,0,79,265
+Clinical + Movement,1,0,11
+Clinical + PCA,0,3,189
+Clinical + PCA,1,76,87
