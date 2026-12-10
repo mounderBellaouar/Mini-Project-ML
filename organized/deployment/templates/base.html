@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PADS model gallery{% endblock %} · PADS Parkinson's smartwatch study</title>
+  <script>
+    (function () { var t = localStorage.getItem("pads-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23257de0'/%3E%3Cpath d='M6 18h5l3-8 4 14 3-6h5' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="/">
+      <span class="brand-mark">PD</span>
+      <span><b>PADS model gallery</b><span>Parkinson's · smartwatch + questionnaire</span></span>
+    </a>
+    <nav class="nav-group">
+      <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/"><span class="nav-icon">⌂</span><span>Overview<small>data, pipeline, leaderboard</small></span><span></span></a>
+    </nav>
+    {% set groups = [("Supervised", ["supervised"]), ("Unsupervised", ["clustering", "association"]), ("Semi-supervised", ["label-propagation", "semi"]), ("Weakly supervised", ["weak", "mil"]), ("Self-supervised", ["ssl"])] %}
+    {% for gname, slugs in groups %}
+    <nav class="nav-group">
+      <div class="nav-title">{{ gname }}</div>
+      {% for p in PAGES if p.slug in slugs %}
+      <a class="nav-link {% if page and page.slug == p.slug %}active{% endif %}" href="/model/{{ p.slug }}">
+        <span class="nav-icon">{{ p.icon }}</span><span>{{ p.title }}<small>{{ p.short }}</small></span>
+        <span class="tag {% if p.origin == 'new' %}new{% endif %}">{{ p.origin }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+    {% endfor %}
+    <div class="sidebar-foot">
+      <button class="theme-btn" id="theme-btn" type="button">◐ System</button>
+      <p style="margin-top:10px">Data: PADS, PhysioNet 1.0.0 · 469 participants.<br>Research demo — not a medical device.</p>
+    </div>
+  </aside>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

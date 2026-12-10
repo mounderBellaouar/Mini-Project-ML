@@ -1,0 +1,57 @@
+{% extends "_model.html" %}
+{% block chips %}<span class="chip">graph-based · transductive</span>{% endblock %}
+
+{% block data_sub %}the friend's setting, re-run on our two data versions too{% endblock %}
+{% block data %}
+<div class="grid g-21">
+  <div>
+    <p><b>Idea.</b> Build a graph where every patient is linked to its <i>k</i> most similar patients (Euclidean distance after standard scaling).
+      Hide most diagnoses. The known labels are then spread along the edges, step by step, until the label distribution is stable:
+      an unlabeled patient takes the diagnosis of the labeled patients it is connected to.</p>
+    <p><b>Inputs.</b> The friend's study compared <i>questionnaire only</i>, <i>spectrum PCA only</i> and <i>questionnaire + PCA</i>, with 20 % of the
+      training labels kept, k = 3 neighbours and one train/test split (71 test patients). On this page the same model also runs on
+      version <b>A</b> (questionnaire + 1064 movement features), with the 5 shared folds.</p>
+    <p class="chart-note">PD vs HC, 355 patients. A patient with no path to any labeled patient gets no label: it is given the labeled PD share (the prior) as score.</p>
+  </div>
+  <div class="card"><h3>Settings of the deployed graphs</h3>
+    <ul><li>kernel: kNN, k = 3 (friend's best)</li><li>labels kept: 20 % (stratified)</li><li>max 2000 iterations</li>
+    <li>threshold: predicted PD share = labeled PD share</li><li>one graph per input: questionnaire, spectrum PCA, A, B</li></ul>
+  </div>
+</div>
+{% endblock %}
+
+{% block results_sub %}the friend's experiments (single split) and our 5-fold re-run{% endblock %}
+{% block results %}
+<div class="grid g2">
+  <div><p class="chart-title">Friend's study — balanced accuracy vs share of labels kept (questionnaire + PCA, k = 3)</p><div id="c-ratio"></div></div>
+  <div><p class="chart-title">Friend's study — number of neighbours k</p><div id="c-knn"></div></div>
+  <div><p class="chart-title">Friend's study — RBF kernel: the AUC stays high, the balanced accuracy collapses</p><div id="c-rbf"></div>
+    <p class="chart-note">With a wide RBF kernel every unlabeled patient receives almost the same mix of labels, so all are predicted PD (bal. acc 0.5) although the ranking (AUC) is good: a threshold problem.</p></div>
+  <div><p class="chart-title">Friend's study — 10 random seeds (which 20 % are labeled)</p><div id="c-seed"></div></div>
+</div>
+<p class="chart-title" style="margin-top:16px">Our re-run — 5 shared folds × 3 seeds, label propagation (k = 3) and label spreading (k = 10 on 20 PCs)</p>
+<div class="controls"><span class="control">Version <span id="r-ver"></span></span></div>
+<div id="c-ours"></div>
+{% endblock %}
+
+{% block explore_sub %}the patients in the input space (first 2 principal components) and their true labels{% endblock %}
+{% block explore %}
+<div class="controls"><span class="control">Input <span id="e-input"></span></span></div>
+<div class="grid g-21"><div id="c-space"></div><div class="card" id="e-note"></div></div>
+{% endblock %}
+
+{% block unique_title %}Re-run the propagation live{% endblock %}
+{% block unique %}
+<p class="muted">Choose the input, how many labels to keep and the number of neighbours — the server rebuilds the graph and evaluates it on the 5 folds (≈ 1 s). The map shows one transductive run on all patients: ringed dots are the labeled ones, colour is the propagated PD probability.</p>
+<div class="controls">
+  <span class="control">Input <span id="u-input"></span></span>
+  <span id="u-ratio"></span><span id="u-k"></span>
+  <label class="control">seed <input type="number" id="u-seed" value="0" min="0" max="999" style="width:64px"></label>
+  <button class="btn" id="u-run" type="button">Propagate</button>
+</div>
+<div class="grid g-21">
+  <div id="c-graph"></div>
+  <div><div id="u-res"></div><div id="u-hist" style="margin-top:10px"></div></div>
+</div>
+{% endblock %}
+{% block try_sub %}the four deployed graphs: questionnaire-only works without the watch{% endblock %}

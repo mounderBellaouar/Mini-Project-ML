@@ -1,0 +1,52 @@
+{% extends "_model.html" %}
+{% block chips %}<span class="chip">Apriori · CMAR-style rule classifier</span><span class="chip">versions A and B</span>{% endblock %}
+
+{% block data_sub %}every patient becomes a basket of items{% endblock %}
+{% block data %}
+<div class="grid g-21">
+  <div>
+    <p>Association rules need <b>yes/no items</b>, so each participant is turned into a transaction:</p>
+    <ul>
+      <li><b>Questionnaire</b>: age band (&lt;55 / 55–69 / 70+), male / female, family history, symptom burden (0–2 / 3–7 / 8+), and each of the 30 symptoms answered yes.</li>
+      <li><b>Version A — smartwatch summaries</b>: 8 interpretable summaries of the movement features (rest tremor, postural tremor, movement jerk, activity level, rhythmicity, tremor asymmetry, rest dominant frequency, spectral entropy), each cut in tertiles low / mid / high.</li>
+      <li><b>Version B — spectrum PCA</b>: the first 10 principal components, each cut in tertiles.</li>
+      <li>For the exploration only, the diagnosis is added as an item (<code>dx=PD</code>, <code>dx=HC</code>, <code>dx=DD</code>), so rules like "smell loss & acting out dreams → dx=PD" can be found among all 469 participants.</li>
+    </ul>
+    <p class="chart-note">Tertile edges are learned on the training patients only. Apriori: min support 5 %, at most 3 items per rule.</p>
+  </div>
+  <div><div class="controls"><span class="control">Items of <span id="d-ver"></span></span></div>
+    <p class="chart-title">Items that differ most between PD and HC (share of each group having the item)</p><div id="c-prev"></div></div>
+</div>
+{% endblock %}
+
+{% block results_sub %}rule classifier: a patient's score = mean lift of its best matching PD rules vs HC rules{% endblock %}
+{% block results %}
+<div class="grid g-21">
+  <div><p class="chart-title">Balanced accuracy vs number of rules used per class (top-k)</p><div id="c-topk"></div></div>
+  <div class="grid" style="align-content:start" id="r-cards"></div>
+</div>
+{% endblock %}
+
+{% block explore_sub %}all rules mined on the 469 participants — filter them{% endblock %}
+{% block explore %}
+<div class="controls">
+  <span class="control">Version <span id="e-ver"></span></span>
+  <span class="control">Then-part <span id="e-cons"></span></span>
+</div>
+<div class="controls"><span id="e-sup"></span><span id="e-conf"></span><span id="e-lift"></span><input type="search" id="e-q" placeholder="filter: e.g. smell" style="width:170px"></div>
+<div class="grid g2">
+  <div><p class="chart-title" id="e-count"></p><div id="c-rules-sc"></div></div>
+  <div class="table-wrap scroll-y" style="max-height:420px"><table><thead><tr><th>if</th><th>then</th><th class="num">support</th><th class="num">confidence</th><th class="num">lift</th></tr></thead><tbody id="e-table"></tbody></table></div>
+</div>
+{% endblock %}
+
+{% block unique_title %}Build your own rule{% endblock %}
+{% block unique %}
+<p class="muted">Click items to build the <b>if</b> part of a rule. The page counts, among all 469 participants, those who have every selected item and shows the confidence of each diagnosis — live, in your browser.</p>
+<div class="controls"><span class="control">Items of <span id="b-ver"></span></span><button class="btn ghost small" id="b-clear" type="button">Clear</button><span class="muted" id="b-sel" style="font-size:13px"></span></div>
+<div class="grid g-12">
+  <div id="b-items" class="scroll-y" style="max-height:460px"></div>
+  <div><div id="b-result"></div><p class="chart-title" style="margin-top:12px">Best next item to reach <span id="b-target"></span></p><div id="b-next"></div></div>
+</div>
+{% endblock %}
+{% block try_sub %}its items, the score of both rule classifiers and the rules that fired{% endblock %}

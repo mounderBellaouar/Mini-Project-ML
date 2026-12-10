@@ -1,0 +1,42 @@
+{% extends "_model.html" %}
+{% block chips %}<span class="chip">data programming</span><span class="chip">no true label used for training</span>{% endblock %}
+
+{% block data_sub %}rules of thumb from clinical knowledge instead of diagnoses{% endblock %}
+{% block data %}
+<p>Weak supervision replaces the labels by <b>labeling functions (LFs)</b>: small rules written from medical knowledge that vote <b>PD</b>, <b>HC</b> or abstain.
+  A <b>label model</b> (Dawid-Skene, fitted by EM <i>without any true label</i>) estimates how reliable each LF is and turns the votes into a soft label per patient;
+  an <b>end model</b> (logistic regression on the full features of version A or B) is then trained on these soft labels, so it can score any patient — even one on whom every LF abstains.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>labeling function</th><th>rule</th><th>reads</th><th class="num">votes on</th><th class="num">accuracy when it votes</th></tr></thead>
+  <tbody id="lf-table"></tbody>
+</table></div>
+<p class="chart-note">Coverage and accuracy measured afterwards on the 355 PD / HC patients (version A). The smartwatch LFs read interpretable summaries: tremor band power 4–6 Hz in the rest tasks, 7–12 Hz in the holding tasks, left/right asymmetry, jerk —
+  for version B they are rebuilt from the PCA (inverse transform of the 50 components back to the spectrum).</p>
+{% endblock %}
+
+{% block results %}
+<div class="grid g-21"><div><div id="c-res"></div></div><div class="grid" style="align-content:start" id="r-cards"></div></div>
+{% endblock %}
+
+{% block explore_sub %}every vote of every labeling function{% endblock %}
+{% block explore %}
+<div class="controls"><span class="control">Version <span id="e-ver"></span></span></div>
+<p class="chart-title">Votes — one column per patient (sorted by true diagnosis, then by number of PD votes)</p>
+<div id="c-barcode"></div>
+<div class="grid g2" style="margin-top:14px">
+  <div><p class="chart-title">How much one vote moves the label model (log-likelihood ratio)</p><div id="c-weights"></div></div>
+  <div><p class="chart-title">Leave-one-LF-out: change of the end model's balanced accuracy</p><div id="c-abl"></div></div>
+</div>
+{% endblock %}
+
+{% block unique_title %}Labeling-function switchboard{% endblock %}
+{% block unique %}
+<p class="muted">Switch labeling functions on and off. The server re-fits the label model and the end model on the 5 folds with only the functions you kept (≈ 1–2 s), still without a single true label.</p>
+<div class="controls"><span class="control">Version <span id="u-ver"></span></span>
+  <button class="btn ghost small" id="u-all" type="button">All on</button><button class="btn ghost small" id="u-clin" type="button">Questionnaire LFs only</button><button class="btn ghost small" id="u-watch" type="button">Smartwatch LFs only</button></div>
+<div class="grid g-12">
+  <div id="u-switches"></div>
+  <div><div id="u-res"></div><p class="chart-note" id="u-note"></p></div>
+</div>
+{% endblock %}
+{% block try_sub %}see how every labeling function votes on this patient{% endblock %}

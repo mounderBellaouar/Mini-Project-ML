@@ -1,0 +1,4 @@
+input,bal_acc_mean,bal_acc_std,roc_auc_mean,roc_auc_std,f1_macro_mean,recall_pd_mean,recall_hc_mean
+A · clinical+movement,0.812,0.062,0.887,0.042,0.78,0.851,0.773
+B · clinical+pca,0.771,0.06,0.877,0.052,0.746,0.845,0.698
+clinical only,0.819,0.062,0.894,0.027,0.796,0.877,0.761

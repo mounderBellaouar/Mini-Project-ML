@@ -1,0 +1,65 @@
+{% extends "_model.html" %}
+{% block chips %}<span class="chip">2 tasks · 5 inputs · 3 models = 30 classifiers</span>{% endblock %}
+
+{% block data_sub %}the five inputs compared in the earlier work{% endblock %}
+{% block data %}
+<div class="grid g-21">
+  <div>
+    <p>Every classifier is a pipeline <code>median imputer → standard scaler → model</code>, so nothing is learned from the test fold.
+      The five inputs are built from the same 469 participants:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Input</th><th>What it contains</th><th class="num">columns</th></tr></thead>
+      <tbody id="inputs-table"></tbody>
+    </table></div>
+    <p class="chart-note">Movement features: 17 time / frequency features (RMS, tremor-band power 3–7 Hz, dominant frequency, jerk, spectral entropy…) of the acceleration and rotation magnitudes, for each task segment and wrist, plus left/right asymmetries.
+      Spectrum PCA: log-Welch spectra of all 6 axes, 50 components.</p>
+  </div>
+  <div class="card">
+    <h3>Two classification tasks</h3>
+    <ul>
+      <li><b>PD vs HC</b>: 276 Parkinson's against 79 healthy controls.</li>
+      <li><b>PD vs DD</b>: 276 Parkinson's against 114 other movement disorders (essential tremor, atypical parkinsonism, MS, others) — the harder clinical question.</li>
+    </ul>
+    <h3 style="margin-top:12px">Models</h3>
+    <ul>
+      <li><b>LogReg</b> — L2, C = 0.1, balanced classes</li>
+      <li><b>SVM</b> — RBF kernel, balanced classes</li>
+      <li><b>RF</b> — 300 trees, min leaf 2, balanced subsample</li>
+    </ul>
+    <p class="chart-note">Decision threshold: tuned on the training folds to maximise balanced accuracy (the classes are unbalanced 78 / 22).</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block results %}
+<div class="controls"><span class="control">Task <span id="r-task"></span></span><span class="control">Metric <span id="r-metric"></span></span></div>
+<div id="c-results"></div>
+<div class="grid g3" style="margin-top:14px" id="r-cards"></div>
+{% endblock %}
+
+{% block explore_sub %}which features drive the combined random forests, and how PD and HC differ on them{% endblock %}
+{% block explore %}
+<div class="controls"><span class="control">Combined model <span id="e-input"></span></span></div>
+<div class="grid g2">
+  <div><p class="chart-title">Top-15 random-forest importances (PD vs HC) — click a bar</p><div id="c-imp"></div></div>
+  <div><p class="chart-title" id="dist-title">Distribution</p><div id="c-dist"></div><p class="chart-note" id="dist-note"></p></div>
+</div>
+{% endblock %}
+
+{% block unique_title %}Move the decision threshold{% endblock %}
+{% block unique %}
+<p class="muted">Out-of-fold scores of the chosen classifier (every patient scored by the model that did not see it). Drag the threshold and see the trade-off between catching Parkinson's (sensitivity) and not alarming healthy people (specificity).</p>
+<div class="controls">
+  <label class="control">Task <select id="t-task"></select></label>
+  <label class="control">Input <select id="t-input"></select></label>
+  <label class="control">Model <select id="t-model"></select></label>
+  <span id="t-slider"></span>
+  <button class="btn ghost small" id="t-best" type="button">Tuned threshold</button>
+  <button class="btn ghost small" id="t-half" type="button">0.5</button>
+</div>
+<div class="grid g3">
+  <div><p class="chart-title">Confusion matrix</p><div id="c-cm"></div><div id="t-metrics" style="margin-top:8px"></div></div>
+  <div><p class="chart-title">ROC curve · current operating point</p><div id="c-roc"></div></div>
+  <div><p class="chart-title">Out-of-fold scores by true class</p><div id="c-hist"></div></div>
+</div>
+{% endblock %}

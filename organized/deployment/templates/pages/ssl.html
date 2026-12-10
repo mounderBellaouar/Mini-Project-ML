@@ -1,0 +1,54 @@
+{% extends "_model.html" %}
+{% block chips %}<span class="chip">pretext task: rebuild masked features</span><span class="chip">pre-trained on all 469 participants</span>{% endblock %}
+
+{% block data_sub %}labels are not needed for pre-training, so DD patients are used too{% endblock %}
+{% block data %}
+<div class="grid g-21">
+  <div>
+    <p><b>Self-supervised learning</b> creates its own training signal from the data. Here the pretext task is <b>masked reconstruction</b>:
+      for every participant, 30 % of the input values are hidden (set to the mean) and an autoencoder must rebuild them from the visible ones.
+      To succeed it has to learn how symptoms, tremor bands and tasks relate — without any diagnosis.</p>
+    <ul>
+      <li><b>Input</b>: version A (34 questionnaire + 1064 movement features) or version B (34 + 50 spectrum PCs), standardised.</li>
+      <li><b>Pre-training pool</b>: every participant outside the test fold — PD, HC <i>and</i> the 114 DD (no label needed), 398 people, 10 masked copies of each.</li>
+      <li><b>Network</b>: input → 256 (A) / 128 (B) → <b>32-dimensional embedding</b> → 256 / 128 → input, ReLU, early stopping (scikit-learn MLP; no deep-learning framework available).</li>
+      <li><b>Downstream</b>: a <i>linear probe</i> (logistic regression) on the frozen embedding, trained with 5–100 % of the labels.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>Baselines for the probe</h3><ul><li>the same probe on the raw standardised features</li><li>the same probe on a PCA with 32 components of the same unlabeled pool</li></ul>
+    <p class="chart-note">If the embedding is useful, it should beat both when labels are scarce.</p></div>
+</div>
+{% endblock %}
+
+{% block results_sub %}an honest negative result: the embedding does not beat PCA here{% endblock %}
+{% block results %}
+<div class="controls"><span class="control">Version <span id="r-ver"></span></span></div>
+<div class="grid g-21">
+  <div><p class="chart-title">Linear probe — balanced accuracy vs share of labels</p><div id="c-probe"></div></div>
+  <div><p class="chart-title">Pretext task — R² of the hidden values on unseen patients</p><div id="c-rec"></div>
+    <p class="chart-note">R² &lt; 0: worse than predicting the mean. PCA components are uncorrelated by construction, so in version B a hidden component cannot be predicted from the others.</p></div>
+</div>
+<div class="grid g3" style="margin-top:12px" id="r-cards"></div>
+{% endblock %}
+
+{% block explore_sub %}what the embedding learned without labels{% endblock %}
+{% block explore %}
+<div class="controls"><span class="control">Version <span id="e-ver"></span></span><span class="control">Show <span id="e-show"></span></span></div>
+<div class="grid g2">
+  <div><p class="chart-title">The 32-dim embedding of all 469 participants (first 2 PCs) — colour added afterwards</p><div id="c-emb"></div></div>
+  <div><p class="chart-title">Cross-modal check: can the watch alone rebuild each questionnaire answer? (AUC)</p><div id="c-cross"></div></div>
+</div>
+{% endblock %}
+
+{% block unique_title %}Mask &amp; rebuild{% endblock %}
+{% block unique %}
+<p class="muted">Take the patient chosen in section 5, hide part of its data and let the autoencoder fill the gaps. Hide random values, the whole questionnaire (can the watch tell its symptoms?) or the whole smartwatch block.</p>
+<div class="controls"><span class="control">Version <span id="u-ver"></span></span><span class="control">Hide <span id="u-mode"></span></span><span id="u-ratio"></span>
+  <button class="btn" id="u-run" type="button">Mask &amp; rebuild</button><button class="btn ghost small" id="u-again" type="button">New random mask</button></div>
+<div id="u-sum"></div>
+<div class="grid g2" style="margin-top:10px">
+  <div><p class="chart-title" id="u-st">Smartwatch values — true vs rebuilt (standardised)</p><div id="c-u-sc"></div></div>
+  <div><p class="chart-title">Questionnaire — true answer vs rebuilt value</p><div id="u-q" class="scroll-y" style="max-height:420px"></div></div>
+</div>
+{% endblock %}
+{% block try_sub %}encode the patient, then classify with the linear probes (10 % and 100 % labels){% endblock %}

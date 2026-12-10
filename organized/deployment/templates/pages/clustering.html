@@ -1,0 +1,48 @@
+{% extends "_model.html" %}
+{% block chips %}<span class="chip">no label used</span><span class="chip">all 469 participants</span>{% endblock %}
+
+{% block data_sub %}questionnaire only — the friend's clinical data{% endblock %}
+{% block data %}
+<div class="grid g-21">
+  <div>
+    <p>Each participant is described by <b>34 questionnaire variables</b>: age, gender, handedness, Parkinson's in the family, and the 30 yes/no
+      non-motor symptoms (smell loss, constipation, sleep, mood, urinary, pain…). No diagnosis is used: the clustering looks for groups of
+      people who <i>answer alike</i>, and only afterwards do we look at the diagnoses inside each group.</p>
+    <p><b>Weighted Gower distance.</b> Mixed variables need a mixed distance: age counts by its difference divided by the age range, every other
+      variable counts 1 if the answers differ. The 4 background variables share half of the weight (0.5 / 4 each) and the 30 symptoms share the
+      other half (0.5 / 30 each), so the questionnaire is not dominated by its many symptom items.</p>
+    <p><b>K-Medoids (k = 3).</b> Each cluster is represented by a real participant (its medoid), the one with the smallest total distance to its members.
+      Implementation ported from the friend's notebook (20 initialisations, seed 42); it reproduces the saved cluster labels exactly.</p>
+  </div>
+  <div><p class="chart-title">Diagnoses in the data (unused for training)</p><div id="c-groups"></div></div>
+</div>
+{% endblock %}
+
+{% block results_sub %}cluster quality and what the clusters contain{% endblock %}
+{% block results %}
+<div class="grid g2">
+  <div><p class="chart-title">Diagnoses inside each cluster</p><div id="c-comp"></div></div>
+  <div><p class="chart-title">K-Medoids vs hierarchical clustering on the same distance</p><div id="c-methods"></div>
+    <p class="chart-note">Silhouette: how well separated the clusters are (−1…1). ARI: agreement with the true PD / DD / HC groups (0 = chance).</p></div>
+</div>
+<div class="grid g3" style="margin-top:12px" id="r-cards"></div>
+{% endblock %}
+
+{% block explore_sub %}symptom profile of every cluster — hover a cell{% endblock %}
+{% block explore %}
+<div class="controls"><span class="control">Sort symptoms by <span id="e-sort"></span></span></div>
+<div id="c-profile"></div>
+{% endblock %}
+
+{% block unique_title %}Patient map{% endblock %}
+{% block unique %}
+<p class="muted">Every dot is a participant. The map is a 2-D MDS embedding of the Gower distances: close dots answered the questionnaire alike.
+  Change the colour, click a dot to read its answers; the new patient of section 5 appears as a star.</p>
+<div class="controls"><span class="control">Colour by <span id="m-color"></span></span><span class="control">Show <span id="m-show"></span></span></div>
+<div class="grid g-21">
+  <div id="c-map"></div>
+  <div class="card" id="m-detail"><h3>Click a participant</h3><p class="muted">Its diagnosis, cluster, and the symptoms it reported will appear here.</p></div>
+</div>
+{% endblock %}
+
+{% block try_sub %}the clustering only reads the questionnaire — smartwatch data is ignored{% endblock %}

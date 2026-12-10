@@ -1,0 +1,31 @@
+question,name,A,B
+NMS_01,drooling,0.542,0.576
+NMS_02,smell/taste loss,0.554,0.576
+NMS_03,swallowing problems,0.523,0.569
+NMS_04,nausea,0.609,0.475
+NMS_05,constipation,0.503,0.481
+NMS_06,bowel incontinence,0.581,0.47
+NMS_07,incomplete bowel emptying,0.554,0.486
+NMS_08,urinary urgency,0.567,0.558
+NMS_09,night urination,0.58,0.514
+NMS_10,unexplained pain,0.589,0.559
+NMS_11,weight change,0.517,0.511
+NMS_12,memory problems,0.526,0.515
+NMS_13,loss of interest,0.514,0.551
+NMS_14,hallucinations,0.519,0.571
+NMS_15,poor concentration,0.588,0.48
+NMS_16,sadness,0.55,0.56
+NMS_17,anxiety,0.509,0.494
+NMS_18,change in sex interest,0.556,0.568
+NMS_19,sexual difficulty,0.56,0.563
+NMS_20,dizziness on standing,0.489,0.571
+NMS_21,falling,0.578,0.565
+NMS_22,daytime sleepiness,0.463,0.517
+NMS_23,insomnia,0.54,0.533
+NMS_24,vivid dreams,0.524,0.466
+NMS_25,acting out dreams,0.571,0.506
+NMS_26,restless legs,0.505,0.56
+NMS_27,leg swelling,0.499,0.571
+NMS_28,excessive sweating,0.536,0.521
+NMS_29,double vision,0.575,0.501
+NMS_30,delusions,0.529,0.513

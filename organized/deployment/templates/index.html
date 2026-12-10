@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<header class="hero">
+  <div class="eyebrow"><span class="chip">PhysioNet · PADS 1.0.0</span><span class="chip">8 models · 5 learning paradigms</span></div>
+  <h1>Can a smartwatch and a questionnaire tell Parkinson's apart?</h1>
+  <p class="lead">469 participants wore a smartwatch on each wrist through 11 short neurological tasks and answered a 30-item non-motor symptom questionnaire.
+    This gallery deploys every model of the project: the supervised classifiers and the questionnaire clustering / label propagation of the earlier work,
+    and the new association-rule, semi-supervised, weakly supervised and self-supervised models. Each model page has its data, its results,
+    an explorer, one interaction of its own and a form to classify a new patient.</p>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<section class="section">
+  <div class="section-head"><span class="num">◆</span><h2>From raw recordings to the two data versions</h2><span class="sub">every new model is run on both versions</span></div>
+  <div class="pipeline">
+    <div class="stage"><b>Raw smartwatch files</b>22 files / patient: 11 tasks × 2 wrists, acc + gyro (6 axes), ~100 Hz</div>
+    <div class="arrow">→</div>
+    <div class="stage"><b>Preprocessing</b>cut 0.5 s, resample to 100 Hz, magnitude, band-pass 0.5–20 Hz, split 20 s tasks → 28 segments</div>
+    <div class="arrow">→</div>
+    <div class="stage"><b>A · movement features</b>17 features × 2 signals × 14 tasks × 2 wrists + asymmetry = <b>1064</b></div>
+    <div class="arrow">or</div>
+    <div class="stage"><b>B · spectrum PCA</b>log-Welch spectrum (8400 values) → <b>50</b> principal components</div>
+    <div class="arrow">+</div>
+    <div class="stage"><b>Questionnaire</b>age, gender, handedness, family history, 30 non-motor symptoms = <b>34</b></div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div><p class="chart-title">Participants by diagnosis</p><div id="c-conditions"></div></div>
+    <div class="card"><h3>Tasks used in this gallery</h3>
+      <ul>
+        <li><b>PD vs HC</b> (355 patients: 276 Parkinson's, 79 healthy controls) — the main task of every page.</li>
+        <li><b>PD vs DD</b> (differential diagnosis, 390 patients) — also on the supervised page.</li>
+        <li>Unsupervised and self-supervised steps also use the 114 <b>DD</b> patients (other movement disorders) — no label needed there.</li>
+        <li>Same 5 stratified folds (<code>data/folds.csv</code>) everywhere, so all numbers are comparable.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><span class="num">★</span><h2>Leaderboard — PD vs HC</h2><span class="sub">balanced accuracy, mean ± sd over the 5 folds; colour = data used</span><span class="spacer"></span><span id="lb-filter"></span></div>
+  <div id="c-leader"></div>
+  <p class="chart-note">Semi-supervised rows use only 20 % of the training labels; weakly supervised rows use no true label (labeling functions) or only patient-level labels (MIL); self-supervised rows pre-train without labels then fit a linear probe.</p>
+</section>
+
+<section class="section">
+  <div class="section-head"><span class="num">▤</span><h2>The models</h2><span class="sub">open one to see its data, results and interactions</span></div>
+  <div class="model-cards">
+    {% for p in PAGES %}
+    <a class="model-card" href="/model/{{ p.slug }}">
+      <div class="icon">{{ p.icon }}</div>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.tagline }}</p>
+      <div class="meta"><span>{{ p.paradigm }}</span><span class="tag {% if p.origin == 'new' %}new{% endif %}">{{ p.origin }}</span></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/index.js') }}"></script>{% endblock %}

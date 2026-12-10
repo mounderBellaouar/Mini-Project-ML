@@ -1,0 +1,11 @@
+version,method,bal_acc_mean,bal_acc_std,roc_auc_mean,roc_auc_std,f1_macro_mean,f1_macro_std,acc_mean,acc_std,recall_pd_mean,recall_pd_std,recall_hc_mean,recall_hc_std
+A,end model ← Dawid-Skene labels,0.826,0.063,0.912,0.044,0.766,0.044,0.811,0.037,0.801,0.061,0.85,0.157
+A,end model ← majority-vote labels,0.632,0.039,0.885,0.047,0.658,0.055,0.834,0.023,0.996,0.008,0.267,0.073
+A,fully supervised (true labels),0.854,0.095,0.956,0.037,0.842,0.078,0.89,0.05,0.92,0.033,0.788,0.185
+A,label model alone (Dawid-Skene),0.815,0.037,0.943,0.022,0.706,0.047,0.732,0.052,0.667,0.069,0.962,0.056
+A,majority vote alone,0.856,0.053,0.923,0.02,0.842,0.036,0.887,0.022,0.913,0.008,0.799,0.111
+B,end model ← Dawid-Skene labels,0.849,0.042,0.926,0.035,0.77,0.046,0.806,0.044,0.772,0.058,0.925,0.081
+B,end model ← majority-vote labels,0.722,0.087,0.926,0.027,0.751,0.09,0.862,0.036,0.975,0.01,0.469,0.182
+B,fully supervised (true labels),0.908,0.059,0.957,0.038,0.867,0.05,0.899,0.038,0.891,0.026,0.925,0.103
+B,label model alone (Dawid-Skene),0.816,0.038,0.94,0.027,0.708,0.048,0.735,0.052,0.67,0.069,0.962,0.056
+B,majority vote alone,0.886,0.041,0.941,0.025,0.861,0.023,0.899,0.015,0.909,0.018,0.862,0.093

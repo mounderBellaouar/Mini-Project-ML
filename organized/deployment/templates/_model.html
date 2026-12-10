@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block content %}
+<header class="hero">
+  <div class="eyebrow">
+    <span class="chip">{{ page.icon }} <b>{{ page.paradigm }}</b></span>
+    <span class="chip">{{ page.origin }}</span>
+    {% block chips %}{% endblock %}
+  </div>
+  <h1>{{ page.title }}</h1>
+  <p class="lead">{{ page.tagline }}</p>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<section class="section" id="s-data">
+  <div class="section-head"><span class="num">1</span><h2>Data used</h2><span class="sub">{% block data_sub %}{% endblock %}</span></div>
+  {% block data %}{% endblock %}
+</section>
+
+<section class="section" id="s-results">
+  <div class="section-head"><span class="num">2</span><h2>Results</h2><span class="sub">{% block results_sub %}5-fold cross-validation on the shared folds, PD vs HC{% endblock %}</span></div>
+  {% block results %}{% endblock %}
+</section>
+
+<section class="section" id="s-explore">
+  <div class="section-head"><span class="num">3</span><h2>Explore the results and the data</h2><span class="sub">{% block explore_sub %}{% endblock %}</span></div>
+  {% block explore %}{% endblock %}
+</section>
+
+<section class="section unique" id="s-unique">
+  <div class="section-head"><span class="num">4</span><h2>{% block unique_title %}{% endblock %}</h2><span class="spacer"></span><span class="unique-badge">★ interaction only on this page</span></div>
+  {% block unique %}{% endblock %}
+</section>
+
+<section class="section" id="s-try">
+  <div class="section-head"><span class="num">5</span><h2>Try a new patient</h2><span class="sub">{% block try_sub %}fill in the questionnaire, choose smartwatch data, classify{% endblock %}</span></div>
+  <div id="patient-panel"><span class="spinner dark"></span></div>
+</section>
+
+<nav class="pager">
+  <span>{% if prev %}<a href="/model/{{ prev.slug }}">← {{ prev.title }}</a>{% else %}<a href="/">← Overview</a>{% endif %}</span>
+  <span>{% if next %}<a href="/model/{{ next.slug }}">{{ next.title }} →</a>{% else %}<a href="/">Overview →</a>{% endif %}</span>
+</nav>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/' + page.slug + '.js') }}"></script>{% endblock %}

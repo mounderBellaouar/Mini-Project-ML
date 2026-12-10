@@ -1,0 +1,42 @@
+{% extends "_model.html" %}
+{% block chips %}<span class="chip">bags of 28 recordings</span><span class="chip">only the patient is labeled</span>{% endblock %}
+
+{% block data_sub %}a patient = a bag of 28 recordings (14 task segments × 2 wrists){% endblock %}
+{% block data %}
+<div class="grid g-21">
+  <div>
+    <p>The diagnosis belongs to the <b>patient</b>, not to each recording: a Parkinson's patient may look normal while pointing a finger and show a clear tremor while holding a weight.
+      This is the <b>multiple-instance</b> setting — a weak label for a whole bag of instances.</p>
+    <ul>
+      <li><b>Version A instances</b>: 34 values per recording = the 17 movement features (RMS, tremor-band power, dominant frequency, jerk, entropy…) of the acceleration and rotation magnitudes, plus the task and wrist.</li>
+      <li><b>Version B instances</b>: the log-Welch spectrum of the recording (6 axes × 50 frequencies = 300 values), reduced to 20 principal components fitted on the training recordings, plus the task and wrist.</li>
+    </ul>
+    <p><b>Model.</b> A gradient-boosting classifier is first trained with every recording inheriting its patient's label. Then, mi-SVM style, the PD-bag recordings that look most healthy are relabelled HC and the model is re-trained (2 rounds).
+      The patient score pools its recording scores: <b>mean</b>, <b>max</b> or <b>top-6 mean</b> ("the disease shows in some tasks"). Finally the bag score is averaged with a questionnaire model (<b>fusion</b>).</p>
+  </div>
+  <div class="card"><h3>Size</h3><ul><li>355 bags (276 PD, 79 HC)</li><li>9 940 instances (28 per bag)</li><li>2 relabelling rounds; threshold tuned by inner CV</li></ul>
+    <h3 style="margin-top:10px">The 14 task segments</h3><p class="muted" style="font-size:13px;margin:0">Relaxed1/2 (rest), RelaxedTask1/2 (rest + mental task), StretchHold, HoldWeight, LiftHold, CrossArms (postural), DrinkGlas, PointFinger, TouchIndex, TouchNose (movement), Entrainment1/2 (rhythm).</p></div>
+</div>
+{% endblock %}
+
+{% block results %}
+<div class="grid g-21"><div id="c-res"></div><div class="grid" style="align-content:start" id="r-cards"></div></div>
+{% endblock %}
+
+{% block explore_sub %}which task and wrist carries the signal? AUC of the single-recording score, out of fold{% endblock %}
+{% block explore %}
+<div class="controls"><span class="control">Version <span id="e-ver"></span></span></div>
+<div class="grid g2"><div id="c-taskauc"></div><div id="c-taskrank"></div></div>
+{% endblock %}
+
+{% block unique_title %}Recording heat-map of any patient{% endblock %}
+{% block unique %}
+<p class="muted">Pick a patient: each cell is the out-of-fold score of one of its 28 recordings (orange = looks like PD, blue = looks healthy). Compare with the average PD and HC patient, and see where its pooled score falls.</p>
+<div class="controls"><span class="control">Version <span id="u-ver"></span></span>
+  <label class="control">Patient <select id="u-pid"></select></label>
+  <button class="btn ghost small" id="u-rpd" type="button">Random PD</button><button class="btn ghost small" id="u-rhc" type="button">Random HC</button>
+  <span class="control">Pooling <span id="u-pool"></span></span></div>
+<div class="grid g3"><div id="c-u-pat"></div><div id="c-u-pd"></div><div id="c-u-hc"></div></div>
+<div class="grid g-21" style="margin-top:12px"><div id="c-u-bags"></div><div id="u-info"></div></div>
+{% endblock %}
+{% block try_sub %}the 28 recordings of the patient are scored one by one{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "_model.html" %}
+{% block chips %}<span class="chip">pseudo-labels</span><span class="chip">two views: questionnaire / smartwatch</span>{% endblock %}
+
+{% block data_sub %}a clinic with many recorded patients but few confirmed diagnoses{% endblock %}
+{% block data %}
+<div class="grid g-21">
+  <div>
+    <p><b>Simulation.</b> Inside every training fold only <i>r</i> % of the diagnoses are kept (stratified; r = 5, 10, 20, 30, 50 %, 3 random seeds), the others are hidden.
+      The test fold is never touched. Version <b>A</b> (questionnaire + 1064 movement features) and version <b>B</b> (questionnaire + 50 spectrum PCs).</p>
+    <p><b>Self-training.</b> An Extra-Trees model trained on the labeled patients labels the unlabeled patients it is most sure about
+      (12 % of the pool per round, keeping the PD / HC ratio of the labeled set), is re-trained on labeled + pseudo-labeled patients, and repeats (8 rounds).</p>
+    <p><b>Co-training.</b> The same patient is seen through <b>two views</b> that carry different evidence: the <i>questionnaire view</i> (34 variables, logistic regression)
+      and the <i>smartwatch view</i> (movement features or PCs, Extra-Trees). Each view labels the patients it is sure about <i>for the other view</i>.
+      It works when the two views are informative on their own and fairly independent — the case here (the watch hardly predicts the questionnaire answers, see the self-supervised page).</p>
+  </div>
+  <div class="card"><h3>Fair comparison</h3>
+    <ul><li><b>supervised baseline</b>: the same Extra-Trees on the labeled patients only</li>
+    <li><b>label propagation</b> / <b>label spreading</b>: graph methods (friend's page)</li>
+    <li>threshold: predicted PD share = labeled PD share; for self-/co-training taken from out-of-fold scores on labeled + pseudo-labeled patients</li>
+    <li>deployed models: 20 % of the labels kept</li></ul>
+  </div>
+</div>
+{% endblock %}
+
+{% block results %}
+<div class="controls"><span class="control">Version <span id="r-ver"></span></span><span class="control">Metric <span id="r-met"></span></span></div>
+<div class="grid g-21"><div id="c-curve"></div><div id="r-cards" class="grid" style="align-content:start"></div></div>
+{% endblock %}
+
+{% block explore_sub %}how good are the pseudo-labels, round after round? (20 % labels, mean of the 5 folds){% endblock %}
+{% block explore %}
+<div class="grid g2">
+  <div><p class="chart-title">Accuracy of the pseudo-labels added at each round</p><div id="c-rounds"></div></div>
+  <div><p class="chart-title">Gain over the supervised baseline (balanced accuracy, points)</p><div id="c-gain"></div></div>
+</div>
+{% endblock %}
+
+{% block unique_title %}Iteration player{% endblock %}
+{% block unique %}
+<p class="muted">10 % of the labels kept, all patients on the first two principal components. Press play: at every round the model adds the patients it is most sure about. Outlined dots are the few labeled patients; filled dots are pseudo-labels; in co-training, squares were labeled by the questionnaire view and circles by the smartwatch view.</p>
+<div class="controls">
+  <span class="control">Method <span id="p-meth"></span></span><span class="control">Version <span id="p-ver"></span></span>
+  <button class="btn" id="p-play" type="button">▶ Play</button><button class="btn ghost small" id="p-step" type="button">Step</button><button class="btn ghost small" id="p-reset" type="button">Reset</button>
+  <label class="control"><input type="checkbox" id="p-wrong" checked> mark wrong pseudo-labels</label>
+</div>
+<div class="grid g-21"><div id="c-player"></div><div id="p-stats"></div></div>
+{% endblock %}
+{% block try_sub %}self-training and co-training (20 % labels) need both views: questionnaire + smartwatch{% endblock %}
